@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | FOREVER'nesce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-f">F</span><span class="logo-e">E</span>
+                <span class="logo-text">FOREVER'nesce</span>
+            </a>
+            <nav class="main-nav">
+                <ul class="nav-links mockup-nav">
+                    <li><a href="brand_story.html"><span class="petal"></span>브랜드 스토리</a></li>
+                    <li><a href="product.html"><span class="petal"></span>제품 소개</a></li>
+                    <li><a href="where_to_buy.html"><span class="petal"></span>구매 방법</a></li>
+                    <li id="nav-login" style="margin-left: 20px;"><a href="login.html" style="display: inline-block; padding: 6px 18px; border: 1px solid var(--primary-plum); color: var(--primary-plum); font-weight: 500; font-size: 1.1rem; letter-spacing: 0.5px; border-radius: 4px; text-decoration: none;">Log-in</a></li>
+                    <li id="nav-dashboard" style="display: none;"><a href="dashboard.html" class="active"><span class="petal"></span>대시보드</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-page container">
+        <div class="dashboard-header">
+            <h1>My Dashboard</h1>
+            <p>환영합니다, <span id="user-name-display">고객</span>님. FOREVER'nesce와 함께 품격있는 일상을 만들어가세요.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card user-info-card">
+                <h3>Account Information</h3>
+                <p><strong>Name:</strong> <span id="info-name">-</span></p>
+                <p><strong>Email:</strong> <span id="info-email">-</span></p>
+                <button class="btn btn-secondary" onclick="logout(event)" style="margin-top: 1rem;">Logout</button>
+            </div>
+
+            <div class="dashboard-card cart-card">
+                <h3>My Cart</h3>
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-cart">장바구니가 비어있습니다.</p>
+                </div>
+                <div class="cart-total" id="cart-total" style="display:none;">
+                    <strong>Total:</strong> <span id="total-price">0</span> 원
+                    <button class="btn btn-primary" onclick="checkout()" style="width:100%; margin-top:1rem;">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>FOREVER'nesce</h3>
+                <p>To be fresh, forever young, forever'nesce</p>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Email: forevernesce@gmail.com</p>
+                <p>Instagram: @forevernesce.official</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FOREVER'nesce. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(!isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const user = JSON.parse(localStorage.getItem('fn_currentUser'));
+            document.getElementById('user-name-display').innerText = user.name;
+            document.getElementById('info-name').innerText = user.name;
+            document.getElementById('info-email').innerText = user.email;
+
+            renderCart();
+        });
+
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('fn_cart') || '[]');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const totalPriceEl = document.getElementById('total-price');
+
+            if(cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart">장바구니가 비어있습니다.</p>';
+                cartTotal.style.display = 'none';
+            } else {
+                cartItemsContainer.innerHTML = '';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    cartItemsContainer.innerHTML += `
+                        <div class="cart-item">
+                            <span>${item.name}</span>
+                            <span>${item.price.toLocaleString()} 원</span>
+                            <button onclick="removeCartItem(${index})" class="btn-remove">X</button>
+                        </div>
+                    `;
+                });
+                totalPriceEl.innerText = total.toLocaleString();
+                cartTotal.style.display = 'block';
+            }
+        }
+
+        function removeCartItem(index) {
+            let cart = JSON.parse(localStorage.getItem('fn_cart') || '[]');
+            cart.splice(index, 1);
+            localStorage.setItem('fn_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function checkout() {
+            alert('결제 시스템 연동은 추후 업데이트 될 예정입니다. 감사합니다.');
+            localStorage.removeItem('fn_cart');
+            renderCart();
+        }
+    </script>
+</body>
+</html>

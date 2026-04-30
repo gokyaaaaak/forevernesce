@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FOREVER'nesce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-f">F</span><span class="logo-e">E</span>
+                <span class="logo-text">FOREVER'nesce</span>
+            </a>
+            <nav class="main-nav">
+                <ul class="nav-links mockup-nav">
+                    <li><a href="brand_story.html"><span class="petal"></span>브랜드 스토리</a></li>
+                    <li><a href="product.html"><span class="petal"></span>제품 소개</a></li>
+                    <li><a href="where_to_buy.html"><span class="petal"></span>구매 방법</a></li>
+                    <li id="nav-login" style="margin-left: 20px;"><a href="login.html" style="display: inline-block; padding: 6px 18px; border: 1px solid var(--primary-plum); color: var(--primary-plum); font-weight: 500; font-size: 1.1rem; letter-spacing: 0.5px; border-radius: 4px; text-decoration: none;">Log-in</a></li>
+                    <li id="nav-dashboard" style="display: none;"><a href="dashboard.html"><span class="petal"></span>대시보드</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-box">
+            <h2>Welcome Back</h2>
+            <p>시니어의 품격을 지키는 공간에 오신 것을 환영합니다.</p>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="이메일을 입력하세요">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="비밀번호를 입력하세요">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                </div>
+            </form>
+            <div class="auth-links">
+                <p>계정이 없으신가요? <a href="signup.html">회원가입하기</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

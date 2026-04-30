@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assets Viewer</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-wrap: wrap; }
+        .img-container { margin: 10px; border: 1px solid #ccc; padding: 5px; text-align: center; }
+        img { max-width: 200px; max-height: 200px; }
+    </style>
+</head>
+<body>
+    <script>
+        for (let i = 0; i < 116; i++) {
+            document.write('<div class="img-container"><p>img_' + i + '.png</p><img src="assets/img_' + i + '.png"></div>');
+        }
+    </script>
+</body>
+</html>
